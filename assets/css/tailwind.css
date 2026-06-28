@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-900 text-slate-100 font-sans min-h-screen selection:bg-brand-pink selection:text-white;
+    background-image: 
+      radial-gradient(at 10% 10%, rgba(0, 242, 254, 0.12) 0px, transparent 50%),
+      radial-gradient(at 90% 20%, rgba(123, 44, 191, 0.15) 0px, transparent 50%),
+      radial-gradient(at 50% 80%, rgba(247, 37, 133, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-dark-800/60 backdrop-blur-xl border border-white/10 rounded-2xl shadow-glass transition-all duration-300;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:border-brand-cyan/40 hover:shadow-neon-cyan hover:-translate-y-1;
+  }
+
+  .glass-button {
+    @apply px-4 py-2 rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .glass-button-primary {
+    @apply glass-button bg-gradient-to-r from-brand-cyan to-brand-blue text-dark-900 font-semibold shadow-neon-cyan hover:brightness-110;
+  }
+
+  .glass-button-secondary {
+    @apply glass-button bg-white/10 hover:bg-white/20 border border-white/10 text-white;
+  }
+
+  .glass-button-pink {
+    @apply glass-button bg-gradient-to-r from-brand-pink to-brand-violet text-white font-semibold shadow-neon-pink hover:brightness-110;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-pink;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070a12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2b4a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f2fe;
+}
